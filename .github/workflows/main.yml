@@ -9,6 +9,9 @@ jobs:
           "3.10",
           "3.11",
           "3.12",
+          "3.13",
+          "3.14",
+          "3.15",
           latest
         ]
     runs-on: ubuntu-latest
@@ -20,13 +23,13 @@ jobs:
       - run: |
           pip install black
           black . --check
-        if: matrix.python-version == '3.12'
+        if: matrix.python-version == '3.15'
       - run: |
           pip install pylint
           cd src
           PYTHONPATH=. pylint --rcfile ../.pylintrc *
           cd ..
-        if: matrix.python-version == '3.12'
+        if: matrix.python-version == '3.15'
       - run: |
           pip install mypy
           mypy src --ignore-missing-imports --disable-error-code no-redef
@@ -34,7 +37,7 @@ jobs:
           pip install pytest
           pytest
       - run: python setup.py test
-        if: ${{ !contains(fromJson('["3.9", "3.10", "3.11", "3.12", "latest"]'), matrix.python-version) }}
+        if: ${{ !contains(fromJson('["3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15", "latest"]'), matrix.python-version) }}
   build-pypy:
     name: Build PyPy
     strategy:
@@ -49,19 +52,19 @@ jobs:
       - run: |
           pip install black
           black . --check
-        if: matrix.python-version == '3.12'
+        if: matrix.python-version == '3.15'
       - run: |
           pip install pylint
           cd src
           PYTHONPATH=. pylint --rcfile ../.pylintrc *
           cd ..
-        if: matrix.python-version == '3.12'
+        if: matrix.python-version == '3.15'
       - run: |
           pip install mypy
           mypy src --ignore-missing-imports --disable-error-code no-redef
-        if: matrix.python-version == '3.12'
+        if: matrix.python-version == '3.15'
       - run: |
           pip install pytest
           pytest
       - run: pypy setup.py test
-        if: ${{ !contains(fromJson('["3.9", "3.10", "3.11", "3.12", "latest"]'), matrix.python-version) }}
+        if: ${{ !contains(fromJson('["3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15", "latest"]'), matrix.python-version) }}
