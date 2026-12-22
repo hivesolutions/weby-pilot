@@ -23,13 +23,13 @@ jobs:
       - run: |
           pip install black
           black . --check
-        if: matrix.python-version == '3.12'
+        if: matrix.python-version == '3.15'
       - run: |
           pip install pylint
           cd src
           PYTHONPATH=. pylint --rcfile ../.pylintrc *
           cd ..
-        if: matrix.python-version == '3.12'
+        if: matrix.python-version == '3.15'
       - run: |
           pip install mypy
           mypy src --ignore-missing-imports --disable-error-code no-redef
@@ -52,17 +52,17 @@ jobs:
       - run: |
           pip install black
           black . --check
-        if: matrix.python-version == '3.12'
+        if: matrix.python-version == '3.15'
       - run: |
           pip install pylint
           cd src
           PYTHONPATH=. pylint --rcfile ../.pylintrc *
           cd ..
-        if: matrix.python-version == '3.12'
+        if: matrix.python-version == '3.15'
       - run: |
           pip install mypy
           mypy src --ignore-missing-imports --disable-error-code no-redef
-        if: matrix.python-version == '3.12'
+        if: matrix.python-version == '3.15'
       - run: |
           pip install pytest
           pytest
