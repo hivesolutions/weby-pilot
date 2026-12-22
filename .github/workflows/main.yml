@@ -59,6 +59,7 @@ jobs:
       - run: |
           pip install mypy
           mypy src --ignore-missing-imports --disable-error-code no-redef
+        if: matrix.python-version == '3.12'
       - run: |
           pip install pytest
           pytest
