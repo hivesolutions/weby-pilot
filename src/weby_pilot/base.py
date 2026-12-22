@@ -9,7 +9,8 @@ from time import sleep
 from contextlib import contextmanager
 from os import makedirs, listdir, rename, remove, environ
 from os.path import exists, abspath, isabs
-from selenium.webdriver import Chrome, ChromeOptions
+from selenium.webdriver.chrome.options import Options as ChromeOptions
+from selenium.webdriver.chrome.webdriver import WebDriver as Chrome
 from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.ui import WebDriverWait, Select
@@ -51,7 +52,7 @@ class WebyAPI:
     @classmethod
     def build_options(cls):
         return WebyOptions(
-            headless=bool(environ.get("HEADLESS", False) in ("1", "true", "True"))
+            headless=bool(environ.get("HEADLESS", None) in ("1", "true", "True"))
         )
 
     def start(self, options: WebyOptions = WebyOptions()):
